@@ -1,0 +1,332 @@
+:root[data-theme] {
+    --bg: #e7e9f7;
+    --surface: #ffffff;
+    --surface-soft: #f1f2fb;
+    --ink: #171938;
+    --muted: #4b4f73;
+    --text-soft: #32365c;
+    --line: #cfd2ea;
+    --border: #cfd2ea;
+    --blue: #373e9c;
+    --brand: #262b66;
+    --accent: #f5ad3d;
+    --on-accent: #1b1c36;
+    --danger: #a52a3a;
+    --depth: 0 1px 0 #ffffffb3 inset, 0 3px 0 #c3c7e4, 0 16px 30px -14px #262b6659
+}
+
+:root[data-theme="dark"] {
+    --bg: #0f1124;
+    --surface: #1b1e3b;
+    --surface-soft: #232750;
+    --ink: #f3f4ff;
+    --muted: #bcc0e2;
+    --text-soft: #dadcf5;
+    --line: #3a3f6e;
+    --border: #3a3f6e;
+    --blue: #ffc264;
+    --brand: #252a5c;
+    --danger: #ff9da8;
+    --depth: 0 1px 0 #ffffff14 inset, 0 3px 0 #090a17, 0 18px 34px -14px #000000b3
+}
+
+:root[data-theme] body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif
+}
+
+:root[data-theme] :is(h1, h2, h3, .logo, .stat strong, .pie-total) {
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif
+}
+
+.app,
+:root[data-theme] body.auth {
+    position: relative;
+    isolation: isolate
+}
+
+.app::before,
+.auth::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle 190px at 92% 22%, #ffffffd9, #9ea6ee99 35%, #5a63c266 68%, transparent 70%),
+        radial-gradient(circle 260px at 24% 96%, #fff3d9d9, #f5ad3d80 40%, #c9771f40 68%, transparent 70%),
+        linear-gradient(160deg, #f4f5fd, #dfe2f6 55%, #c9cdee)
+}
+
+[data-theme="dark"] .app::before,
+[data-theme="dark"] .auth::before {
+    background:
+        radial-gradient(circle 190px at 92% 22%, #8d96f080, #454cab66 40%, #1d214d66 68%, transparent 70%),
+        radial-gradient(circle 260px at 24% 96%, #f5ad3d55, #8a551f40 42%, #2a1d2540 68%, transparent 70%),
+        linear-gradient(160deg, #1a1d3d, #0f1124 60%, #090a17)
+}
+
+:root[data-theme] .main {
+    background: transparent;
+    min-width: 0
+}
+
+:root[data-theme] :is(.topbar, .panel, .stat, .quick-card, .auth-card) {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink)
+}
+
+:root[data-theme] :is(.panel, .stat, .quick-card, .auth-card) {
+    border-radius: 20px;
+    box-shadow: var(--depth)
+}
+
+:root[data-theme] .topbar {
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(14px)
+}
+
+:root[data-theme] .sidebar {
+    --surface: var(--brand);
+    --ink: #ffffff;
+    --muted: #cdd0f2;
+    --text-soft: #e6e7fb;
+    --line: #ffffff2e;
+    --blue: var(--accent);
+    background: linear-gradient(170deg, color-mix(in srgb, var(--brand) 82%, #6b73d6), var(--brand) 40%, #171a42);
+    border-color: var(--line);
+    color: #fff;
+    box-shadow: 10px 0 30px -18px #000000a6
+}
+
+:root[data-theme] .sidebar :is(.logo small, .nav-label, .user-mini small) {
+    color: var(--muted)
+}
+
+:root[data-theme] .sidebar .nav-item {
+    color: var(--text-soft);
+    background: transparent;
+    border-radius: 14px;
+    transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), background .2s
+}
+
+:root[data-theme] .sidebar .nav-item:hover {
+    background: #ffffff1f;
+    transform: translateX(4px)
+}
+
+:root[data-theme] .sidebar .nav-item.active {
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 4px 0 #a96d14
+}
+
+:root[data-theme] .avatar {
+    background: var(--accent);
+    color: var(--on-accent)
+}
+
+:root[data-theme] .welcome {
+    position: relative;
+    overflow: hidden;
+    gap: 16px;
+    flex-wrap: wrap;
+    border: 0;
+    border-radius: 24px;
+    color: #fff;
+    background:
+        radial-gradient(circle at 82% 0, #7a83e8, transparent 45%),
+        linear-gradient(135deg, #373e9c, #1d2154);
+    box-shadow: 0 5px 0 #13163b, 0 22px 36px -18px #13163b
+}
+
+:root[data-theme] .welcome :is(h1, .muted) {
+    color: #fff
+}
+
+:root[data-theme] .welcome .eyebrow {
+    color: #ffd18a
+}
+
+.welcome-date {
+    display: grid;
+    justify-items: center;
+    min-width: 126px;
+    padding: 12px 18px;
+    border-radius: 18px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+    box-shadow: 0 6px 0 #a96d14, 0 18px 24px -10px #00000080;
+    transform: perspective(500px) rotateY(-10deg);
+    transition: transform .3s cubic-bezier(.34, 1.56, .64, 1)
+}
+
+.welcome-date:hover {
+    transform: perspective(500px) rotateY(0) translateY(-3px)
+}
+
+.welcome-date strong {
+    font-size: 40px;
+    line-height: 1.1
+}
+
+:root[data-theme] :is(.stat, .welcome) {
+    position: relative;
+    overflow: hidden
+}
+
+:is(.stat, .welcome)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -70%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, #ffffff40, transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+    transition: left .7s ease
+}
+
+:is(.stat, .welcome):hover::after {
+    left: 130%
+}
+
+:root[data-theme] .stat {
+    border-top: 5px solid var(--accent)
+}
+
+:root[data-theme] :is(.stat, .quick-card):hover {
+    transform: perspective(700px) rotateX(4deg) translateY(-5px)
+}
+
+:root[data-theme] .stat strong {
+    font-size: 34px
+}
+
+:root[data-theme] :is(.stat span, .stat small, .muted, .quick-card p, td, .chart-legend li, .nav-item, .top-user, .empty, .notification strong) {
+    font-size: 14px
+}
+
+:root[data-theme] :is(.stat span, .stat small, .muted, .quick-card p, .crumb, .eyebrow, .empty, .notification small) {
+    color: var(--muted)
+}
+
+:root[data-theme] :is(th, .crumb, .eyebrow, .status, .pill, .text-link, .notification small) {
+    font-size: 12px
+}
+
+:root[data-theme] :is(.form-grid label, .auth-card label, td, .top-user, .form-grid label small) {
+    color: var(--text-soft)
+}
+
+:root[data-theme] :is(th, tbody tr:hover) {
+    background: var(--surface-soft);
+    color: var(--ink)
+}
+
+:root[data-theme] :is(input, select) {
+    min-height: 46px;
+    font-size: 16px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 5px #00000014 inset
+}
+
+:root[data-theme] :is(input, select):focus {
+    border-color: var(--blue);
+    outline: 3px solid var(--accent)
+}
+
+:root[data-theme] :is(.primary, .badge) {
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700
+}
+
+:root[data-theme] .primary {
+    min-height: 44px;
+    box-shadow: 0 4px 0 #a96d14
+}
+
+:root[data-theme] .primary:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #a96d14
+}
+
+:root[data-theme] .secondary {
+    background: var(--surface-soft);
+    color: var(--ink);
+    border: 1px solid var(--line)
+}
+
+.text-link,
+.brand-image,
+.icon,
+.theme-toggle,
+.sidebar-toggle {
+    transition: transform .2s ease
+}
+
+:is(.text-link, .brand-image, .theme-toggle, .sidebar-toggle):hover,
+:is(.nav-item, .secondary):hover .icon {
+    transform: translateY(-2px) scale(1.05)
+}
+
+:root[data-theme] .content .text-link {
+    color: var(--blue)
+}
+
+:root[data-theme] .content .danger-link {
+    color: var(--danger)
+}
+
+:root[data-theme] .status {
+    font-weight: 700;
+    text-transform: capitalize;
+    color: var(--ink);
+    background: color-mix(in srgb, #8389a8 28%, var(--surface))
+}
+
+:root[data-theme] .status.submitted {
+    background: color-mix(in srgb, #f5ad3d 34%, var(--surface));
+    color: var(--ink)
+}
+
+:root[data-theme] .status.approved {
+    background: color-mix(in srgb, #2aa876 32%, var(--surface));
+    color: var(--ink)
+}
+
+:root[data-theme] .status.locked {
+    background: color-mix(in srgb, #8b6fe0 34%, var(--surface));
+    color: var(--ink)
+}
+
+:root[data-theme] :is(.pie-segment.status-approved, .legend-dot.status-approved) {
+    stroke: #2aa876;
+    background: #2aa876
+}
+
+:root[data-theme] .chart-bar {
+    fill: var(--blue)
+}
+
+@media print {
+
+    .app::before,
+    .welcome-date {
+        display: none
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    :root[data-theme] :is(.stat, .quick-card, .nav-item, .welcome-date):hover {
+        transform: none
+    }
+}
