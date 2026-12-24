@@ -15,7 +15,9 @@ unset($_SESSION['welcome_loading']);
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="stylesheet" href="assets/style.css">
-    <link rel="icon" type="image/png" href="images/gflow.png">
+    <link rel="stylesheet" href="assets/theme.css">
+    <script src="assets/theme-init.js"></script>
+    <link rel="icon" type="image/png" href="assets/gflow.png">
     <title><?= e(ucwords(str_replace('-', ' ', $page))) ?> · GradeFlow</title>
 </head>
 
