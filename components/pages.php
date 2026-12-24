@@ -3,7 +3,7 @@ $uid = (int) user()['id'];
 $role = user()['role'];
 $pdo = db();
 if ($page === 'dashboard') {
-    echo '<div class="welcome"><div><p class="eyebrow">WELCOME BACK</p><h1>' . e(user()['name']) . '</h1><p class="muted">Here is your academic overview.</p></div><span class="welcome-icon">' . icon('spark') . '</span></div><div class="section-heading"><div><h2>Overview</h2><p class="muted">Summary of your academic workspace.</p></div></div>';
+    echo '<div class="welcome"><div><p class="eyebrow">WELCOME BACK</p><h1>' . e(user()['name']) . '</h1><p class="muted">Here is your academic overview.</p></div><time class="welcome-date" datetime="' . date('Y-m-d') . '"><span>' . date('l') . '</span><strong>' . date('j') . '</strong><span>' . date('F Y') . '</span></time></div><div class="section-heading"><div><h2>Overview</h2><p class="muted">Summary of your academic workspace.</p></div></div>';
     if ($role === 'admin') {
         $studentTotal = (int) $pdo->query("SELECT COUNT(*) FROM users WHERE role='student' AND active=1")->fetchColumn();
         $subjectTotal = (int) $pdo->query('SELECT COUNT(*) FROM subjects')->fetchColumn();
